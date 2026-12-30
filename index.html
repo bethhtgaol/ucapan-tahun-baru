@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a3d">
+    <meta
+      name="description"
+      content="Buat dan bagikan ucapan Tahun Baru personal dengan hitung mundur dan kembang api."
+    >
+    <title>Ucapan Tahun Baru</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #101a3d;
+        color: #f5f7ff;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        background:
+          radial-gradient(ellipse at 50% 0%, #26366c 0, transparent 55%),
+          linear-gradient(160deg, #101a3d 5%, #101329 100%);
+      }
+
+      #langit {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: 48px 20px;
+      }
+
+      .kartu {
+        width: min(100%, 680px);
+        padding: clamp(28px, 6vw, 56px);
+        border: 1px solid rgb(255 255 255 / 14%);
+        border-radius: 28px;
+        background: rgb(13 19 47 / 76%);
+        box-shadow: 0 24px 80px rgb(0 0 0 / 30%);
+        text-align: center;
+        backdrop-filter: blur(12px);
+      }
+
+      .label-atas {
+        margin: 0 0 12px;
+        color: #ffd166;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 7vw, 3.5rem);
+        line-height: 1.12;
+      }
+
+      #ucapan {
+        min-height: 1.5em;
+        margin: 24px 0 4px;
+        color: #ffd166;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.2rem, 8vw, 4.5rem);
+        font-weight: 700;
+        line-height: 1.12;
+        overflow-wrap: anywhere;
+      }
+
+      #tahun {
+        margin: 8px 0;
+        color: #ffd166;
+        font-size: clamp(2.2rem, 7vw, 3.5rem);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      #keterangan {
+        min-height: 3em;
+        margin: 12px auto 28px;
+        color: #d8def6;
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+
+      form {
+        display: grid;
+        gap: 12px;
+        margin: 0 auto;
+        text-align: left;
+      }
+
+      label {
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+
+      input {
+        width: 100%;
+        min-height: 50px;
+        padding: 0 15px;
+        border: 1px solid rgb(255 255 255 / 24%);
+        border-radius: 12px;
+        background: #111a3b;
+        color: #fff;
+        font: inherit;
+      }
+
+      input:focus-visible,
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #ffd166;
+        outline-offset: 3px;
+      }
+
+      .tombol {
+        min-height: 50px;
+        padding: 12px 18px;
+        border: 0;
+        border-radius: 12px;
+        background: #ffd166;
+        color: #201b2b;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 150ms ease, background 150ms ease;
+      }
+
+      .tombol:hover {
+        transform: translateY(-1px);
+        background: #ffdf91;
+      }
+
+      .tombol:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+
+      .tombol-sekunder {
+        border: 1px solid rgb(255 255 255 / 25%);
+        background: #222d57;
+        color: #f5f7ff;
+      }
+
+      .tombol-sekunder:hover {
+        background: #303d6d;
+      }
+
+      .berbagi {
+        display: grid;
+        gap: 12px;
+        margin-top: 22px;
+        text-align: left;
+      }
+
+      .berbagi[hidden] {
+        display: none;
+      }
+
+      .berbagi label {
+        color: #d8def6;
+      }
+
+      #tautan {
+        color: #d8def6;
+      }
+
+      #status {
+        min-height: 1.5em;
+        margin: 10px 0 0;
+        color: #a9f0c3;
+        font-size: 0.9rem;
+      }
+
+      .catatan {
+        margin: 24px 0 0;
+        color: #aeb8dc;
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 480px) {
+        main {
+          padding: 20px 14px;
+        }
+
+        .kartu {
+          border-radius: 22px;
+        }
+
+        #keterangan {
+          font-size: 0.98rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="langit" aria-hidden="true"></canvas>
+    <main>
+      <section class="kartu" aria-labelledby="judul">
+        <p class="label-atas">Sambut lembaran baru</p>
+        <h1 id="judul">Malam Tahun Baru</h1>
+        <p id="ucapan" aria-live="polite">Menuju Tahun Baru</p>
+        <p id="tahun"></p>
+        <p id="keterangan">hari : jam : menit : detik</p>
+
+        <form id="form-ucapan">
+          <label for="nama">Nama orang yang ingin kamu beri ucapan</label>
+          <input
+            id="nama"
+            name="nama"
+            type="text"
+            maxlength="60"
+            autocomplete="name"
+            placeholder="Contoh: Rani"
+            required
+          >
+          <button class="tombol" type="submit">Tampilkan ucapan</button>
+          <button class="tombol tombol-sekunder" id="buat-tautan" type="button">
+            Buat tautan untuk dikirim
+          </button>
+        </form>
+
+        <div class="berbagi" id="panel-tautan" hidden>
+          <label for="tautan">Tautan ucapan personal</label>
+          <input id="tautan" type="url" readonly>
+          <button class="tombol tombol-sekunder" id="salin-tautan" type="button" disabled>
+            Salin tautan
+          </button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <p class="catatan">
+          Nama menjadi bagian dari tautan yang dibagikan. Jangan masukkan informasi sensitif.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const namaInput = document.querySelector("#nama");
+      const formUcapan = document.querySelector("#form-ucapan");
+      const teksUcapan = document.querySelector("#ucapan");
+      const teksTahun = document.querySelector("#tahun");
+      const keterangan = document.querySelector("#keterangan");
+      const panelTautan = document.querySelector("#panel-tautan");
+      const inputTautan = document.querySelector("#tautan");
+      const status = document.querySelector("#status");
+      const kanvas = document.querySelector("#langit");
+      const konteks = kanvas.getContext("2d");
+      const warnaKembangApi = ["#ffd166", "#ff5d8f", "#4cc9f0", "#80ed99", "#c77dff", "#ff924c"];
+      const partikel = [];
+      const bintang = [];
+      const kurangiGerakan = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let sedangMerayakan = false;
+
+      function tahunPerayaan(sekarang = new Date()) {
+        const tahun = sekarang.getFullYear();
+        return sekarang.getMonth() === 0 && sekarang.getDate() === 1 ? tahun : tahun + 1;
+      }
+
+      function perbaruiHitungMundur() {
+        if (sedangMerayakan) return;
+
+        const tahun = tahunPerayaan();
+        const target = new Date(tahun, 0, 1);
+        if (target.getTime() <= Date.now()) {
+          mulaiPerayaan("");
+          return;
+        }
+        let sisa = Math.max(0, Math.floor((target.getTime() - Date.now()) / 1000));
+        const hari = Math.floor(sisa / 86400);
+        sisa %= 86400;
+        const jam = Math.floor(sisa / 3600);
+        sisa %= 3600;
+        const menit = Math.floor(sisa / 60);
+        const detik = sisa % 60;
+
+        teksUcapan.textContent = `Menuju Tahun Baru ${tahun}`;
+        teksTahun.textContent = `${String(hari).padStart(2, "0")} : ${String(jam).padStart(2, "0")} : ${String(menit).padStart(2, "0")} : ${String(detik).padStart(2, "0")}`;
+        teksTahun.setAttribute("aria-label", `${hari} hari, ${jam} jam, ${menit} menit, ${detik} detik`);
+        keterangan.textContent = "hari : jam : menit : detik";
+      }
+
+      function mulaiPerayaan(nama) {
+        sedangMerayakan = true;
+        const tahun = tahunPerayaan();
+        teksUcapan.textContent = `Selamat Tahun Baru${nama ? `, ${nama}!` : "!"}`;
+        teksTahun.textContent = String(tahun);
+        teksTahun.removeAttribute("aria-label");
+        keterangan.textContent = "Semoga sehat, bahagia, dan semua impianmu tercapai.";
+
+        if (!kurangiGerakan) {
+          for (let i = 0; i < 4; i += 1) {
+            ledakkan(
+              Math.random() * window.innerWidth,
+              70 + Math.random() * window.innerHeight * 0.4
+            );
+          }
+        }
+      }
+
+      function buatTautan() {
+        const nama = namaInput.value.trim();
+        if (!nama) {
+          namaInput.setCustomValidity("Masukkan nama penerima terlebih dahulu.");
+          namaInput.reportValidity();
+          return;
+        }
+
+        if (
+          window.location.protocol === "file:" ||
+          window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1" ||
+          window.location.hostname === "::1"
+        ) {
+          panelTautan.hidden = false;
+          inputTautan.value = "";
+          document.querySelector("#salin-tautan").disabled = true;
+          status.textContent = "Publikasikan halaman ini ke hosting web terlebih dahulu agar tautannya bisa dibuka orang lain.";
+          return;
+        }
+
+        const url = new URL(window.location.href);
+        url.search = "";
+        url.searchParams.set("nama", nama);
+        inputTautan.value = url.toString();
+        document.querySelector("#salin-tautan").disabled = false;
+        panelTautan.hidden = false;
+        status.textContent = "Tautan siap dibagikan.";
+      }
+
+      function ledakkan(x, y) {
+        const warna = warnaKembangApi[Math.floor(Math.random() * warnaKembangApi.length)];
+        for (let i = 0; i < 48; i += 1) {
+          const sudut = (Math.PI * 2 * i) / 48;
+          const laju = 2 + Math.random() * 4;
+          partikel.push({
+            x,
+            y,
+            vx: Math.cos(sudut) * laju,
+            vy: Math.sin(sudut) * laju,
+            umur: 35 + Math.floor(Math.random() * 25),
+            warna,
+          });
+        }
+      }
+
+      function aturUkuranKanvas() {
+        const rasio = window.devicePixelRatio || 1;
+        kanvas.width = Math.floor(window.innerWidth * rasio);
+        kanvas.height = Math.floor(window.innerHeight * rasio);
+        konteks.setTransform(rasio, 0, 0, rasio, 0, 0);
+        bintang.length = 0;
+        for (let i = 0; i < 90; i += 1) {
+          bintang.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            ukuran: Math.random() * 1.7 + 0.3,
+            cahaya: Math.random() * 0.5 + 0.3,
+          });
+        }
+      }
+
+      function animasi() {
+        const lebar = window.innerWidth;
+        const tinggi = window.innerHeight;
+        konteks.clearRect(0, 0, lebar, tinggi);
+
+        for (const bintangKecil of bintang) {
+          konteks.globalAlpha = bintangKecil.cahaya;
+          konteks.fillStyle = "#f5f7ff";
+          konteks.fillRect(bintangKecil.x, bintangKecil.y, bintangKecil.ukuran, bintangKecil.ukuran);
+        }
+
+        konteks.globalAlpha = 1;
+        for (let i = partikel.length - 1; i >= 0; i -= 1) {
+          const p = partikel[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.97;
+          p.vy = p.vy * 0.97 + 0.12;
+          p.umur -= 1;
+          konteks.globalAlpha = Math.max(0, p.umur / 60);
+          konteks.strokeStyle = p.warna;
+          konteks.lineWidth = 2;
+          konteks.beginPath();
+          konteks.moveTo(p.x - p.vx * 2, p.y - p.vy * 2);
+          konteks.lineTo(p.x, p.y);
+          konteks.stroke();
+          if (p.umur <= 0) partikel.splice(i, 1);
+        }
+        konteks.globalAlpha = 1;
+
+        if (sedangMerayakan && !kurangiGerakan && Math.random() < 0.035) {
+          ledakkan(Math.random() * lebar, 50 + Math.random() * tinggi * 0.45);
+        }
+        window.requestAnimationFrame(animasi);
+      }
+
+      formUcapan.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const nama = namaInput.value.trim();
+        if (!nama) {
+          namaInput.setCustomValidity("Masukkan nama penerima terlebih dahulu.");
+          namaInput.reportValidity();
+          return;
+        }
+        namaInput.setCustomValidity("");
+        mulaiPerayaan(nama);
+      });
+
+      document.querySelector("#buat-tautan").addEventListener("click", buatTautan);
+
+      namaInput.addEventListener("input", () => {
+        namaInput.setCustomValidity("");
+        if (!panelTautan.hidden) {
+          inputTautan.value = "";
+          document.querySelector("#salin-tautan").disabled = true;
+          status.textContent = "";
+        }
+      });
+
+      document.querySelector("#salin-tautan").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(inputTautan.value);
+          status.textContent = "Tautan berhasil disalin. Kirimkan kepada penerimanya!";
+        } catch {
+          inputTautan.focus();
+          inputTautan.select();
+          status.textContent = "Tautan tidak bisa disalin otomatis. Salin teks yang sudah dipilih.";
+        }
+      });
+
+      window.addEventListener("resize", aturUkuranKanvas);
+      aturUkuranKanvas();
+      if (!kurangiGerakan) window.requestAnimationFrame(animasi);
+      perbaruiHitungMundur();
+      window.setInterval(perbaruiHitungMundur, 1000);
+
+      const namaDariTautan = new URLSearchParams(window.location.search).get("nama");
+      if (namaDariTautan && namaDariTautan.trim()) {
+        namaInput.value = namaDariTautan.trim().slice(0, 60);
+        mulaiPerayaan(namaInput.value);
+      }
+    </script>
+  </body>
+</html>
